@@ -43,10 +43,6 @@
  * DPI-aware scaling factors */
 #define REFERENCE_DPI 96.0f
 
-/* 'OZONE_SIDEBAR_WIDTH' must be kept in sync
- * with Ozone driver metrics */
-#define OZONE_SIDEBAR_WIDTH 408
-
 /* ptr alignment */
 static gfx_display_t dispgfx_st = {0};
 
@@ -325,17 +321,6 @@ float gfx_display_get_dpi_scale(
        || (p_disp->menu_driver_id != last_menu_driver_id))
    {
       adjusted_scale            = scale * menu_scale_factor;
-#ifdef HAVE_OZONE
-      if (p_disp->menu_driver_id == MENU_DRIVER_ID_OZONE)
-      {
-         /* Ozone's sidebar may take a third of the screen and no
-          * more, so the scale is capped at whatever puts it there. */
-         float sidebar_max      = (float)VIDEO_SCALE_W(dims) / 3.0f;
-         if (((float)OZONE_SIDEBAR_WIDTH * adjusted_scale)
-               > sidebar_max)
-            adjusted_scale      = (sidebar_max / (float)OZONE_SIDEBAR_WIDTH);
-      }
-#endif
       adjusted_scale            = (adjusted_scale > 0.0001f) ? adjusted_scale : 1.0f;
       last_menu_scale_factor    = menu_scale_factor;
       last_menu_driver_id       = p_disp->menu_driver_id;
